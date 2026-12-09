@@ -14,20 +14,15 @@ namespace Plugin.PEImageView.Directory
 
 		protected override void ShowFile(PEFile info)
 		{
-			lvHeader.Plugin = base.Plugin;
-			lvRuntimeHeader.Plugin = base.Plugin;
 			lvResource.Plugin = base.Plugin;
-
 			tvResource.Nodes.Clear();
-			ResourceTable resource = info.ComDescriptor.Resources;
-			if(resource.Header.IsValid)
-			{
-				lvHeader.DataBind(resource.Header);
-				lvRuntimeHeader.DataBind(resource.RuntimeHeader);
-				foreach(var item in resource)
-					tvResource.Nodes.Add(new TreeNode(item.Name) { Tag = item, });
-			} else
+
+			var resources = info.ComDescriptor.Resources;
+			if(resources.IsEmpty)
 				tvResource.Nodes.Add(String.Empty).SetException("Invalid magic");
+			else
+				foreach(var item in resources)
+					tvResource.Nodes.Add(new TreeNode(item.Name) { Tag = item, });
 		}
 
 		private void tvResource_DragEnter(Object sender, DragEventArgs e)

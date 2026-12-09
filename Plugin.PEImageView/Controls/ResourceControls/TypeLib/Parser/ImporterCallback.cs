@@ -49,7 +49,7 @@ namespace Plugin.PEImageView.Controls.ResourceControls.TypeLib.Parser
 			if(result != null)
 			{//Looking in the referenced assemblies
 				if(!NativeMethods.IsPrimaryInteropAssembly(result))
-					throw new ApplicationException(String.Format(Resources.TypeLib_Err_ReferencedPIANotPIAArg1, result.GetName().Name));
+					throw new InvalidOperationException(String.Format(Resources.TypeLib_Err_ReferencedPIANotPIAArg1, result.GetName().Name));
 
 				this.Trace.TraceEvent(TraceEventType.Information, 0, Resources.TypeLib_Msg_RefFoundInAsmRefListArg2, typeLibName, result.GetName().Name);
 
@@ -79,7 +79,7 @@ namespace Plugin.PEImageView.Controls.ResourceControls.TypeLib.Parser
 				}
 
 				if(!NativeMethods.IsPrimaryInteropAssembly(result))
-					throw new ApplicationException(String.Format(Resources.TypeLib_Err_RegisteredPIANotPIAArg2, result.GetName().Name, typeLibName));
+					throw new InvalidOperationException(String.Format(Resources.TypeLib_Err_RegisteredPIANotPIAArg2, result.GetName().Name, typeLibName));
 
 				this.Trace.TraceEvent(TraceEventType.Information, 0, Resources.TypeLib_Msg_ResolvedRefToPIAArg2, typeLibName, result.GetName().Name);
 				return result;

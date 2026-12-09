@@ -25,10 +25,6 @@
 		private void InitializeComponent()
 		{
 			System.Windows.Forms.TabControl tabHeader;
-			System.Windows.Forms.TabPage tabPageHeader;
-			System.Windows.Forms.TabPage tabPageRuntimeHeader;
-			this.lvHeader = new Plugin.PEImageView.Controls.ReflectionListView();
-			this.lvRuntimeHeader = new Plugin.PEImageView.Controls.ReflectionListView();
 			this.splitMain = new System.Windows.Forms.SplitContainer();
 			this.splitHeaders = new System.Windows.Forms.SplitContainer();
 			this.tvResource = new System.Windows.Forms.TreeView();
@@ -37,11 +33,7 @@
 			this.tsResourceType = new System.Windows.Forms.ToolStrip();
 			this.bvBytes = new System.ComponentModel.Design.ByteViewer();
 			tabHeader = new System.Windows.Forms.TabControl();
-			tabPageHeader = new System.Windows.Forms.TabPage();
-			tabPageRuntimeHeader = new System.Windows.Forms.TabPage();
 			tabHeader.SuspendLayout();
-			tabPageHeader.SuspendLayout();
-			tabPageRuntimeHeader.SuspendLayout();
 			this.splitMain.Panel1.SuspendLayout();
 			this.splitMain.Panel2.SuspendLayout();
 			this.splitMain.SuspendLayout();
@@ -55,67 +47,12 @@
 			// 
 			// tabHeader
 			// 
-			tabHeader.Controls.Add(tabPageHeader);
-			tabHeader.Controls.Add(tabPageRuntimeHeader);
 			tabHeader.Dock = System.Windows.Forms.DockStyle.Fill;
 			tabHeader.Location = new System.Drawing.Point(0, 0);
 			tabHeader.Name = "tabHeader";
 			tabHeader.SelectedIndex = 0;
 			tabHeader.Size = new System.Drawing.Size(104, 101);
 			tabHeader.TabIndex = 0;
-			// 
-			// tabPageHeader
-			// 
-			tabPageHeader.Controls.Add(this.lvHeader);
-			tabPageHeader.Location = new System.Drawing.Point(4, 22);
-			tabPageHeader.Name = "tabPageHeader";
-			tabPageHeader.Padding = new System.Windows.Forms.Padding(3);
-			tabPageHeader.Size = new System.Drawing.Size(96, 75);
-			tabPageHeader.TabIndex = 0;
-			tabPageHeader.Text = "Header";
-			tabPageHeader.UseVisualStyleBackColor = true;
-			// 
-			// lvHeader
-			// 
-			this.lvHeader.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.lvHeader.FullRowSelect = true;
-			this.lvHeader.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-			this.lvHeader.HideSelection = false;
-			this.lvHeader.Location = new System.Drawing.Point(3, 3);
-			this.lvHeader.MultiSelect = false;
-			this.lvHeader.Name = "lvHeader";
-			this.lvHeader.Plugin = null;
-			this.lvHeader.Size = new System.Drawing.Size(90, 69);
-			this.lvHeader.Sorting = System.Windows.Forms.SortOrder.Ascending;
-			this.lvHeader.TabIndex = 0;
-			this.lvHeader.UseCompatibleStateImageBehavior = false;
-			this.lvHeader.View = System.Windows.Forms.View.Details;
-			// 
-			// tabPageRuntimeHeader
-			// 
-			tabPageRuntimeHeader.Controls.Add(this.lvRuntimeHeader);
-			tabPageRuntimeHeader.Location = new System.Drawing.Point(4, 22);
-			tabPageRuntimeHeader.Name = "tabPageRuntimeHeader";
-			tabPageRuntimeHeader.Padding = new System.Windows.Forms.Padding(3);
-			tabPageRuntimeHeader.Size = new System.Drawing.Size(96, 75);
-			tabPageRuntimeHeader.TabIndex = 1;
-			tabPageRuntimeHeader.Text = "Runtime Header";
-			tabPageRuntimeHeader.UseVisualStyleBackColor = true;
-			// 
-			// lvRuntimeHeader
-			// 
-			this.lvRuntimeHeader.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.lvRuntimeHeader.FullRowSelect = true;
-			this.lvRuntimeHeader.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
-			this.lvRuntimeHeader.HideSelection = false;
-			this.lvRuntimeHeader.Location = new System.Drawing.Point(3, 3);
-			this.lvRuntimeHeader.Name = "lvRuntimeHeader";
-			this.lvRuntimeHeader.Plugin = null;
-			this.lvRuntimeHeader.Size = new System.Drawing.Size(90, 69);
-			this.lvRuntimeHeader.Sorting = System.Windows.Forms.SortOrder.Ascending;
-			this.lvRuntimeHeader.TabIndex = 0;
-			this.lvRuntimeHeader.UseCompatibleStateImageBehavior = false;
-			this.lvRuntimeHeader.View = System.Windows.Forms.View.Details;
 			// 
 			// splitMain
 			// 
@@ -227,8 +164,6 @@
 			this.Name = "DocumentCorResources";
 			this.Size = new System.Drawing.Size(312, 209);
 			tabHeader.ResumeLayout(false);
-			tabPageHeader.ResumeLayout(false);
-			tabPageRuntimeHeader.ResumeLayout(false);
 			this.splitMain.Panel1.ResumeLayout(false);
 			this.splitMain.Panel2.ResumeLayout(false);
 			this.splitMain.ResumeLayout(false);
@@ -246,8 +181,6 @@
 		#endregion
 
 		private System.Windows.Forms.SplitContainer splitHeaders;
-		private Plugin.PEImageView.Controls.ReflectionListView lvHeader;
-		private Plugin.PEImageView.Controls.ReflectionListView lvRuntimeHeader;
 		private System.Windows.Forms.TreeView tvResource;
 		private System.Windows.Forms.SplitContainer splitMain;
 		private Plugin.PEImageView.Controls.ReflectionArrayListView lvResource;
